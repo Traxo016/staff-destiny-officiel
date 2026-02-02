@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Destiny V2 – Gestion Staff</title>
+
+<style>
+/* ===== FOND GRADIENT ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  min-height: 100vh;
+  color: #f3f4f6;
+}
+
+/* ===== CONTENEUR CENTRAL ===== */
+.wrapper {
+  max-width: 850px;
+  margin: auto;
+  padding: 60px 30px;
+}
+
+.card {
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  padding: 40px;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+}
+
+/* ===== TITRE ===== */
+h1 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  font-size: 34px;
+  color: #f9a8d4;
+}
+
+.subtitle {
+  opacity: 0.8;
+  margin-bottom: 30px;
+  font-size: 18px;
+  color: #e9d5ff;
+}
+
+/* ===== FORM ===== */
+.section {
+  margin-bottom: 28px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #fcd34d;
+}
+
+input, textarea, select {
+  width: 100%;
+  background: #2c2c38;
+  border: 1px solid #7c3aed;
+  border-radius: 10px;
+  padding: 14px;
+  color: #f3f4f6;
+  font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #c4b5fd;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* ===== UP / DOWN COLORS ===== */
+select.up-oui, select.down-oui {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+select.up-non, select.down-non {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* ===== BOUTON COPIER ===== */
+.copy {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: linear-gradient(135deg, #ec4899, #a855f7);
+  color: white;
+  border: none;
+  padding: 15px 26px;
+  border-radius: 50px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.copy:hover {
+  opacity: 0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+  <div class="card">
+
+    <h1>🌸 Destiny V2</h1>
+    <div class="subtitle">Gestion Staff – Avis & suivi</div>
+
+    <div class="section">
+      <span class="label">👤 Staff</span>
+      <input id="staff" placeholder="Nom du staff">
+    </div>
+
+    <div class="section">
+      <span class="label">🎭 Rôle</span>
+      <input id="role" placeholder="Rôle actuel">
+    </div>
+
+    <div class="section">
+      <span class="label">📝 Avis global</span>
+      <textarea id="avis" placeholder=""></textarea>
+    </div>
+
+    <div class="section">
+      <span class="label">🟢 Points positifs</span>
+      <textarea id="positif" placeholder=""></textarea>
+    </div>
+
+    <div class="section">
+      <span class="label">🟠 À améliorer</span>
+      <textarea id="ameliorer" placeholder=""></textarea>
+    </div>
+
+    <div class="section">
+      <span class="label">⬆️ UP</span>
+      <select id="up" onchange="updateColors()">
+        <option value="Non">Non</option>
+        <option value="Oui">Oui</option>
+      </select>
+    </div>
+
+    <div class="section">
+      <span class="label">⬇️ DOWN</span>
+      <select id="down" onchange="updateColors()">
+        <option value="Non">Non</option>
+        <option value="Oui">Oui</option>
+      </select>
+    </div>
+
+  </div>
+</div>
+
+<button class="copy" onclick="copier()">📋 Copier</button>
+
+<script>
+function updateColors() {
+  up.className = up.value === "Oui" ? "up-oui" : "up-non";
+  down.className = down.value === "Oui" ? "down-oui" : "down-non";
+}
+updateColors();
+
+function copier() {
+  const texte =
+`━━━━━━━━━━━
+**Destiny V2 – Staff**
+> ${staff.value}
+
+**Rôle**
+> ${role.value}
+
+**Avis global**
+> ${avis.value}
+
+**Points positifs**
+> ${positif.value.replace(/\n/g, '\n> ')}
+
+**À améliorer**
+> ${ameliorer.value.replace(/\n/g, '\n> ')}
+
+**UP**
+> ${up.value === "Oui" ? "Oui ✅ / Non ❌" : "Oui ❌ / Non ✅"}
+
+**DOWN**
+> ${down.value === "Oui" ? "Oui ✅ / Non ❌" : "Oui ❌ / Non ✅"}
+━━━━━━━━━━━`;
+
+  navigator.clipboard.writeText(texte);
+  alert("Destiny V2 – Message copié ! Prêt pour Discord.");
+}
+</script>
+
+</body>
+</html>
